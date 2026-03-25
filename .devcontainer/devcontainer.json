@@ -1,0 +1,33 @@
+{
+    "name": "Edutek - Initiation Python & IA",
+    "image": "mcr.microsoft.com/devcontainers/python:3.11",
+    
+    // Configuration des fonctionnalités de l'ordinateur distant
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:1": {}
+    },
+
+    // Installation automatique des extensions VS Code pour les élèves
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",        // Indispensable pour Python
+                "ms-python.vscode-pylint", // Pour souligner les erreurs de code
+                "ms-vsliveshare.vsliveshare" // Pour que vous puissiez aider l'élève à distance
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "editor.formatOnSave": true,
+                "editor.fontSize": 16      // Plus grand pour le confort des enfants
+            }
+        }
+    },
+
+    // Commande lancée à la création du Codespace pour installer les librairies
+    "postCreateCommand": "pip install Pillow tensorflow-lite-support opencv-python-headless",
+
+    // Autoriser l'accès à la webcam pour les projets IA (Séance 10-12)
+    "remoteEnv": {
+        "DISPLAY": "${localEnv:DISPLAY}"
+    }
+}
